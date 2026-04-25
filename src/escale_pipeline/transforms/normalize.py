@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from typing import Any
 
 import pandas as pd
@@ -40,7 +40,7 @@ def add_technical_columns(
     ingested_at: str | None = None,
 ) -> pd.DataFrame:
     result = normalize_columns(dataframe)
-    timestamp = ingested_at or datetime.now(tz=UTC).isoformat().replace("+00:00", "Z")
+    timestamp = ingested_at or datetime.now(tz=timezone.utc).isoformat().replace("+00:00", "Z")
     result["source_file"] = source_file
     result["source_zip"] = source_zip
     result["source_year"] = source_year

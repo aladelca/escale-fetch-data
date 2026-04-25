@@ -37,7 +37,7 @@ upsert_job() {
   cat > "$extra_args_file" <<JSON
 {
   "--extra-py-files": "s3://${ARTIFACTS_BUCKET}/glue/escale_pipeline_src.zip",
-  "--additional-python-modules": "dbfread==2.0.7,python-slugify==8.0.4,pandas==2.2.3,openpyxl==3.1.5",
+  "--additional-python-modules": "dbfread==2.0.7,python-slugify==8.0.4,pandas==1.5.3,openpyxl==3.1.5",
   "--enable-continuous-cloudwatch-log": "true",
   "--job-language": "python"
 }

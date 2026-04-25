@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from typing import Any, Literal
 
 
@@ -101,7 +101,7 @@ class ManifestRecord:
             s3_key=key,
             status=status,
             error=error,
-            captured_at=datetime.now(tz=UTC).isoformat().replace("+00:00", "Z"),
+            captured_at=datetime.now(tz=timezone.utc).isoformat().replace("+00:00", "Z"),
             run_id=run_id,
             folder_path=list(asset.folder_path),
         )

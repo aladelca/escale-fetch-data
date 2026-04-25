@@ -93,6 +93,9 @@ def write_resumen_nacional(gold_bucket: str, frames: dict[str, DataFrame]) -> Da
     if not metrics:
         return None
     result = join_on_year(metrics).withColumnRenamed("source_year", "year")
+    for metric in ("matricula_total", "docentes_total"):
+        if metric not in result.columns:
+            result = result.withColumn(metric, F.lit(None).cast("double"))
     result = result.withColumn(
         "ratio_alumno_docente",
         F.when(F.col("docentes_total") == 0, F.lit(None)).otherwise(

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from typing import Final
 
 DEFAULT_SOURCE_URL: Final[str] = (
@@ -16,7 +16,7 @@ DEFAULT_YEARS: Final[tuple[int, int]] = (2004, 2025)
 
 
 def default_run_id() -> str:
-    return datetime.now(tz=UTC).strftime("%Y%m%d")
+    return datetime.now(tz=timezone.utc).strftime("%Y%m%d")
 
 
 def parse_years(value: str) -> list[int]:
