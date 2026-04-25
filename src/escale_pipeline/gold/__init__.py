@@ -1,0 +1,1 @@
+"""Gold mart aggregation helpers."""
